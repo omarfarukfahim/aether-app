@@ -1,7 +1,7 @@
 <div align="center">
 <br />
 <p>
-<a href="#"><img src="https://www.google.com/search?q=https://i.imgur.com/g8e1U3A.png" width="200" alt="Aether Logo" /></a>
+<a href="#"><img src="src/assets/Aether-logo-removebg-preview.png" width="200" alt="Aether Logo" /></a>
 </p>
 <br />
 <p>
@@ -21,11 +21,9 @@ Harnessing AI and satellite data to protect crops, secure food, and save lives.
 </div>
 
 <p align="center">
-<img src="https://www.google.com/search?q=https://img.shields.io/badge/React-20232A%3Fstyle%3Dfor-the-badge%26logo%3Dreact%26logoColor%3D61DAFB" alt="React">
-<img src="https://www.google.com/search?q=https://img.shields.io/badge/Vite-646CFF%3Fstyle%3Dfor-the-badge%26logo%3Dvite%26logoColor%3Dwhite" alt="Vite">
-<img src="https://www.google.com/search?q=https://img.shields.io/badge/Tailwind_CSS-38B2AC%3Fstyle%3Dfor-the-badge%26logo%3Dtailwind-css%26logoColor%3Dwhite" alt="Tailwind CSS">
-<img src="https://www.google.com/search?q=https://img.shields.io/badge/Google_Gemini-8E75B1%3Fstyle%3Dfor-the-badge%26logo%3Dgoogle-gemini%26logoColor%3Dwhite" alt="Gemini API">
-<img src="https://www.google.com/search?q=https://img.shields.io/badge/License-MIT-yellow.svg%3Fstyle%3Dfor-the-badge" alt="License: MIT">
+<img src="src/assets/1200px-React-icon.svg.png" alt="React">
+<img src="src/assets/250px-Vitejs-logo.svg.png" alt="Vite">
+<img src="/src/assets/1280px-Tailwind_CSS_Logo.svg.png" alt="Tailwind CSS">
 </p>
 
 About The Project
