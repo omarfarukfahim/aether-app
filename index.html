@@ -1,13 +1,389 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>aether-app</title>
-  </head>
-  <body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether - Agricultural Air Quality Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .animation-delay-2000 {
+      animation-delay: 2s;
+    }
+    .animation-delay-4000 {
+      animation-delay: 4s;
+    }
+    .glow {
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+    }
+    .hover-glow:hover {
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-blue-900 to-emerald-900 text-white">
+  <!-- Animated Background Elements -->
+  <div class="fixed inset-0 overflow-hidden -z-10">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse-slow"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-emerald-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse-slow animation-delay-2000"></div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-10 animate-pulse-slow animation-delay-4000"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="relative z-10 px-6 py-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
+      <div class="flex items-center space-x-3">
+        <div class="bg-gradient-to-r from-blue-400 to-emerald-400 p-3 rounded-2xl shadow-2xl glow">
+          <i class="fas fa-globe text-white text-xl drop-shadow-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+            Aether
+          </h1>
+          <p class="text-blue-200 text-sm">AI-Driven Air Quality Intelligence</p>
+        </div>
+      </div>
+      
+      <button class="bg-gradient-to-r from-blue-500 to-emerald-500 text-white px-6 py-3 rounded-full font-semibold shadow-2xl hover:shadow-blue-500/25 transition-all duration-300 transform hover:scale-105">
+        Launch Demo
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-6 py-12">
+    <!-- Hero Section -->
+    <div class="text-center mb-20">
+      <div class="inline-block bg-gradient-to-r from-blue-500/20 to-emerald-500/20 backdrop-blur-sm rounded-full px-6 py-2 mb-6 border border-white/10">
+        <span class="text-blue-200 flex items-center space-x-2">
+          <i class="fas fa-bolt h-4 w-4"></i>
+          <span>Powered by NASA Earth Observation Data</span>
+        </span>
+      </div>
+      
+      <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-white via-blue-100 to-emerald-100 bg-clip-text text-transparent mb-6 leading-tight">
+        Protect Crops. Secure Food. Save Lives.
+      </h2>
+      
+      <p class="text-lg md:text-xl text-blue-100 max-w-4xl mx-auto leading-relaxed">
+        Aether harnesses the power of artificial intelligence and satellite technology to forecast air quality impacts on agriculture, 
+        empowering farmers worldwide to make data-driven decisions that optimize yields and ensure food security.
+      </p>
+    </div>
+
+    <!-- Interactive Dashboard -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+      <!-- Configuration Panel -->
+      <div class="lg:col-span-1">
+        <div class="bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 p-8 shadow-2xl hover-glow">
+          <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+            <i class="fas fa-map-marker-alt h-6 w-6 mr-2"></i>
+            Farm Configuration
+          </h3>
+          
+          <div class="space-y-6">
+            <div>
+              <label class="block text-blue-200 font-medium mb-3">Location</label>
+              <select 
+                class="w-full bg-white/20 backdrop-blur-sm text-white border border-white/30 rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent"
+              >
+                <option class="bg-slate-800">Midwest, USA</option>
+                <option class="bg-slate-800">Punjab, India</option>
+                <option class="bg-slate-800">East Africa</option>
+                <option class="bg-slate-800">California, USA</option>
+                <option class="bg-slate-800">Southeast Asia</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-blue-200 font-medium mb-3">Crop Type</label>
+              <select 
+                class="w-full bg-white/20 backdrop-blur-sm text-white border border-white/30 rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent"
+              >
+                <option class="bg-slate-800">Wheat</option>
+                <option class="bg-slate-800">Corn</option>
+                <option class="bg-slate-800">Soybeans</option>
+                <option class="bg-slate-800">Rice</option>
+                <option class="bg-slate-800">Cotton</option>
+              </select>
+            </div>
+            
+            <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+              <div class="flex items-center space-x-2 text-blue-200">
+                <i class="fas fa-bullseye h-5 w-5"></i>
+                <span class="font-medium">Precision Targeting</span>
+              </div>
+              <p class="text-blue-100 text-sm mt-2">
+                Hyper-local forecasts at 1-5km resolution for your exact farm location
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Air Quality Metrics -->
+        <div class="bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 p-8 shadow-2xl hover-glow">
+          <div class="flex justify-between items-center mb-8">
+            <h3 class="text-2xl font-bold text-white">Real-Time Air Quality</h3>
+            <div class="flex items-center space-x-2 text-blue-200">
+              <i class="fas fa-cloud-upload-alt h-5 w-5"></i>
+              <span class="text-sm">Updated 2 min ago</span>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+            <!-- PM2.5 -->
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300">
+              <div class="flex items-center space-x-3 mb-3">
+                <i class="fas fa-smog text-blue-300 h-6 w-6"></i>
+                <span class="text-blue-200 text-sm font-medium">PM2.5</span>
+              </div>
+              <p class="text-2xl font-bold text-white mb-1">45.2</p>
+              <p class="text-blue-300 text-xs">µg/m³</p>
+            </div>
+            
+            <!-- Ozone -->
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300">
+              <div class="flex items-center space-x-3 mb-3">
+                <i class="fas fa-sun text-orange-300 h-6 w-6"></i>
+                <span class="text-blue-200 text-sm font-medium">Ozone</span>
+              </div>
+              <p class="text-2xl font-bold text-white mb-1">68.5</p>
+              <p class="text-blue-300 text-xs">ppb</p>
+            </div>
+            
+            <!-- AOD -->
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300">
+              <div class="flex items-center space-x-3 mb-3">
+                <i class="fas fa-eye text-purple-300 h-6 w-6"></i>
+                <span class="text-blue-200 text-sm font-medium">AOD</span>
+              </div>
+              <p class="text-2xl font-bold text-white mb-1">0.35</p>
+            </div>
+            
+            <!-- Temperature -->
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300">
+              <div class="flex items-center space-x-3 mb-3">
+                <i class="fas fa-thermometer-half text-red-300 h-6 w-6"></i>
+                <span class="text-blue-200 text-sm font-medium">Temperature</span>
+              </div>
+              <p class="text-2xl font-bold text-white mb-1">28°C</p>
+            </div>
+            
+            <!-- Wind Speed -->
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300">
+              <div class="flex items-center space-x-3 mb-3">
+                <i class="fas fa-wind text-cyan-300 h-6 w-6"></i>
+                <span class="text-blue-200 text-sm font-medium">Wind Speed</span>
+              </div>
+              <p class="text-2xl font-bold text-white mb-1">12 km/h</p>
+            </div>
+            
+            <!-- Humidity -->
+            <div class="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300">
+              <div class="flex items-center space-x-3 mb-3">
+                <i class="fas fa-tint text-green-300 h-6 w-6"></i>
+                <span class="text-blue-200 text-sm font-medium">Humidity</span>
+              </div>
+              <p class="text-2xl font-bold text-white mb-1">65%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Risk Assessment -->
+        <div class="bg-gradient-to-r from-yellow-500 to-amber-500 rounded-3xl p-8 shadow-2xl border border-white/20 hover-glow">
+          <div class="flex flex-col md:flex-row justify-between items-start gap-6 mb-6">
+            <div>
+              <h3 class="text-2xl font-bold text-white mb-2">Crop Impact Risk Assessment</h3>
+              <p class="text-blue-100">
+                For <span class="font-semibold">Wheat</span> in <span class="font-semibold">Midwest, USA</span>
+              </p>
+            </div>
+            <div class="flex items-center justify-center w-16 h-16 bg-white/20 rounded-2xl">
+              <i class="fas fa-exclamation-triangle text-white h-8 w-8"></i>
+            </div>
+            <span class="text-white font-bold text-lg">Moderate Risk</span>
+          </div>
+          
+          <div class="space-y-4">
+            <!-- Recommendation 1 -->
+            <div class="flex items-start space-x-4 p-4 bg-white/10 rounded-2xl">
+              <div class="flex-shrink-0 mt-1">
+                <i class="fas fa-shield-alt text-white h-5 w-5"></i>
+              </div>
+              <div class="flex-1">
+                <p class="text-white font-medium">Apply protective foliar spray within 24 hours</p>
+                <span class="text-xs px-2 py-1 rounded-full mt-1 inline-block bg-yellow-500/30 text-yellow-200">
+                  Medium Priority
+                </span>
+              </div>
+            </div>
+            
+            <!-- Recommendation 2 -->
+            <div class="flex items-start space-x-4 p-4 bg-white/10 rounded-2xl">
+              <div class="flex-shrink-0 mt-1">
+                <i class="fas fa-tint text-white h-5 w-5"></i>
+              </div>
+              <div class="flex-1">
+                <p class="text-white font-medium">Increase irrigation frequency by 15%</p>
+                <span class="text-xs px-2 py-1 rounded-full mt-1 inline-block bg-yellow-500/30 text-yellow-200">
+                  Medium Priority
+                </span>
+              </div>
+            </div>
+            
+            <!-- Recommendation 3 -->
+            <div class="flex items-start space-x-4 p-4 bg-white/10 rounded-2xl">
+              <div class="flex-shrink-0 mt-1">
+                <i class="fas fa-leaf text-white h-5 w-5"></i>
+              </div>
+              <div class="flex-1">
+                <p class="text-white font-medium">Monitor crop health closely for signs of stress</p>
+                <span class="text-xs px-2 py-1 rounded-full mt-1 inline-block bg-green-500/30 text-green-200">
+                  Low Priority
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Showcase -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+      <!-- Feature 1 -->
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 p-6 shadow-2xl hover:border-white/30 transition-all duration-300 hover:-translate-y-1">
+        <div class="w-14 h-14 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-4">
+          <i class="fas fa-globe text-white text-xl"></i>
+        </div>
+        <h4 class="text-xl font-bold text-white mb-3">NASA Earth Data Integration</h4>
+        <p class="text-blue-200 text-sm leading-relaxed">Real-time satellite data from MODIS, VIIRS & MERRA-2</p>
+      </div>
+      
+      <!-- Feature 2 -->
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 p-6 shadow-2xl hover:border-white/30 transition-all duration-300 hover:-translate-y-1">
+        <div class="w-14 h-14 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mb-4">
+          <i class="fas fa-brain text-white text-xl"></i>
+        </div>
+        <h4 class="text-xl font-bold text-white mb-3">AI-Powered Predictions</h4>
+        <p class="text-blue-200 text-sm leading-relaxed">Ensemble ML models with 95%+ accuracy for crop-specific forecasts</p>
+      </div>
+      
+      <!-- Feature 3 -->
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 p-6 shadow-2xl hover:border-white/30 transition-all duration-300 hover:-translate-y-1">
+        <div class="w-14 h-14 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mb-4">
+          <i class="fas fa-mobile-alt text-white text-xl"></i>
+        </div>
+        <h4 class="text-xl font-bold text-white mb-3">Farmer-Friendly Mobile App</h4>
+        <p class="text-blue-200 text-sm leading-relaxed">Plain-language alerts accessible to all farmers globally</p>
+      </div>
+      
+      <!-- Feature 4 -->
+      <div class="bg-white/10 backdrop-blur-lg rounded-3xl border border-white/20 p-6 shadow-2xl hover:border-white/30 transition-all duration-300 hover:-translate-y-1">
+        <div class="w-14 h-14 bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl flex items-center justify-center mb-4">
+          <i class="fas fa-chart-bar text-white text-xl"></i>
+        </div>
+        <h4 class="text-xl font-bold text-white mb-3">Policy Dashboard</h4>
+        <p class="text-blue-200 text-sm leading-relaxed">Interactive maps and analytics for agricultural agencies</p>
+      </div>
+    </div>
+
+    <!-- Impact Stats -->
+    <div class="bg-gradient-to-r from-blue-500/20 to-emerald-500/20 backdrop-blur-lg rounded-3xl border border-white/20 p-12 text-center mb-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <!-- Stat 1 -->
+        <div class="space-y-2">
+          <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+            95%+
+          </div>
+          <div class="text-blue-200 font-medium">Prediction Accuracy</div>
+        </div>
+        
+        <!-- Stat 2 -->
+        <div class="space-y-2">
+          <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+            50K+
+          </div>
+          <div class="text-blue-200 font-medium">Farmers Protected</div>
+        </div>
+        
+        <!-- Stat 3 -->
+        <div class="space-y-2">
+          <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+            120+
+          </div>
+          <div class="text-blue-200 font-medium">Countries Served</div>
+        </div>
+        
+        <!-- Stat 4 -->
+        <div class="space-y-2">
+          <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+            30%
+          </div>
+          <div class="text-blue-200 font-medium">Average Yield Increase</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center">
+      <h3 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-white via-blue-100 to-emerald-100 bg-clip-text text-transparent mb-6">
+        Ready to Transform Your Farming?
+      </h3>
+      <p class="text-lg md:text-xl text-blue-200 mb-8 max-w-3xl mx-auto">
+        Join the agricultural revolution with Aether's cutting-edge AI platform. 
+        Protect your crops, optimize yields, and contribute to global food security.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center">
+        <button class="bg-gradient-to-r from-blue-500 to-emerald-500 text-white px-8 py-4 rounded-full font-bold text-lg shadow-2xl hover:shadow-blue-500/25 transition-all duration-300 transform hover:scale-105">
+          Start Free Trial
+        </button>
+        <button class="border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg backdrop-blur-sm hover:bg-white/10 transition-all duration-300">
+          Watch Demo Video
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 mt-20 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <div class="flex justify-center items-center space-x-3 mb-6">
+        <div class="bg-gradient-to-r from-blue-400 to-emerald-400 p-2 rounded-xl">
+          <i class="fas fa-globe text-white text-lg"></i>
+        </div>
+        <span class="text-2xl font-bold text-white">Aether</span>
+      </div>
+      <p class="text-blue-200 mb-6">
+        AI-Driven Air Quality Forecasting for Agricultural Resilience
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 text-blue-300 text-sm">
+        <span>© 2025 Aether Technologies</span>
+        <span>•</span>
+        <span>Supporting UN Sustainable Development Goals 2 & 13</span>
+        <span>•</span>
+        <span>NASA Earth Observation Data Partner</span>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>
