@@ -11,7 +11,7 @@
 Harnessing AI and satellite data to protect crops, secure food, and save lives.
 <br />
 <br />
-<a href="#"><strong>Explore the Live Demo »</strong></a>
+<a href="https://aether01-demo.netlify.app/"><strong>Explore the Live Demo »</strong></a>
 <br />
 <br />
 <a href="https://www.google.com/search?q=https://github.com/your-username/aether-app/issues">Report Bug</a>
